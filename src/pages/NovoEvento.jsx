@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import axios from "axios";
+import { criarEvento } from "../servicos/eventos";
 
 const TIPOS = [
   "Congresso",
@@ -13,16 +13,16 @@ const TIPOS = [
 
 const FORM_VAZIO = {
   titulo: "",
-  tipo: "",
+  tipo: "Palestra",
   data: "",
   local: "",
   vagas: "",
   descricao: "",
 };
 
-function paraDataBr(iso) {
-  if (!iso) return "";
-  const [ano, mes, dia] = iso.split("-");
+function paraDataBr(dataIso) {
+  if (!dataIso) return "";
+  const [ano, mes, dia] = dataIso.split("-");
   return `${dia}/${mes}/${ano}`;
 }
 
@@ -43,12 +43,12 @@ function NovoEvento() {
     setErros([]);
 
     try {
-      const resposta = await axios.post("http://localhost:3001/eventos", {
+      const criado = await criarEvento({
         ...form,
         data: paraDataBr(form.data),
         vagas: Number(form.vagas),
       });
-      navigate(`/eventos/${resposta.data.id}`);
+      navigate(`/eventos/${criado.id}`);
     } catch (erro) {
       if (erro.response?.status === 400) {
         setErros(erro.response.data.detalhes);
@@ -73,7 +73,7 @@ function NovoEvento() {
 
       <form className="formulario" onSubmit={salvar}>
         <label>
-          Título
+          Título *
           <input
             name="titulo"
             value={form.titulo}
@@ -82,26 +82,20 @@ function NovoEvento() {
           />
         </label>
 
-        <label>
-          Tipo
-          <select
-            name="tipo"
-            value={form.tipo}
-            onChange={alterarCampo}
-            required
-          >
-            <option value="">Selecione...</option>
-            {TIPOS.map((tipo) => (
-              <option key={tipo} value={tipo}>
-                {tipo}
-              </option>
-            ))}
-          </select>
-        </label>
-
         <div className="form-linha">
           <label>
-            Data
+            Tipo *
+            <select name="tipo" value={form.tipo} onChange={alterarCampo}>
+              {TIPOS.map((tipo) => (
+                <option key={tipo} value={tipo}>
+                  {tipo}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label>
+            Data *
             <input
               type="date"
               name="data"
@@ -110,9 +104,21 @@ function NovoEvento() {
               required
             />
           </label>
+        </div>
+
+        <div className="form-linha">
+          <label>
+            Local *
+            <input
+              name="local"
+              value={form.local}
+              onChange={alterarCampo}
+              required
+            />
+          </label>
 
           <label>
-            Vagas
+            Vagas *
             <input
               type="number"
               name="vagas"
@@ -125,17 +131,7 @@ function NovoEvento() {
         </div>
 
         <label>
-          Local
-          <input
-            name="local"
-            value={form.local}
-            onChange={alterarCampo}
-            required
-          />
-        </label>
-
-        <label>
-          Descrição (opcional)
+          Descrição
           <textarea
             name="descricao"
             rows="3"
@@ -145,7 +141,7 @@ function NovoEvento() {
         </label>
 
         <button type="submit" className="botao" disabled={enviando}>
-          {enviando ? "Salvando..." : "Salvar evento"}
+          {enviando ? "Salvando..." : "Cadastrar evento"}
         </button>
       </form>
     </section>

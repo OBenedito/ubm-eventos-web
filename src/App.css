@@ -294,3 +294,12 @@
   border-radius: 8px;
   color: #7a4f0a;
 }
+
+.lista-inscritos {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  color: #334155;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}

@@ -1,11 +1,16 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams, Link } from "react-router";
-import { buscarEvento, excluirEvento } from "../servicos/eventos";
+import {
+  buscarEvento,
+  excluirEvento,
+  listarInscritos,
+} from "../servicos/eventos";
 import FormularioInscricao from "../components/FormularioInscricao";
 
 function EventoDetalhe() {
   const { id } = useParams();
   const [evento, setEvento] = useState(null);
+  const [inscritos, setInscritos] = useState([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState(false);
   const [excluindo, setExcluindo] = useState(false);
@@ -14,7 +19,12 @@ function EventoDetalhe() {
   useEffect(() => {
     async function carregarEvento() {
       try {
-        setEvento(await buscarEvento(id));
+        const [dadosEvento, listaInscritos] = await Promise.all([
+          buscarEvento(id),
+          listarInscritos(id),
+        ]);
+        setEvento(dadosEvento);
+        setInscritos(listaInscritos);
       } catch {
         setErro(true);
       } finally {
@@ -41,12 +51,18 @@ function EventoDetalhe() {
     }
   }
 
-  function registrarInscricao() {
+  async function registrarInscricao() {
     setEvento((anterior) => ({
       ...anterior,
       inscritos: anterior.inscritos + 1,
       vagasRestantes: anterior.vagasRestantes - 1,
     }));
+
+    try {
+      setInscritos(await listarInscritos(id));
+    } catch {
+      // mantém a lista atual caso falhe a atualização secundária
+    }
   }
 
   if (carregando) {
@@ -93,6 +109,17 @@ function EventoDetalhe() {
           esgotado={evento.vagasRestantes <= 0}
           aoInscrever={registrarInscricao}
         />
+
+        <h3>Inscritos ({inscritos.length})</h3>
+        {inscritos.length === 0 ? (
+          <p className="detalhe-info">Nenhum inscrito até o momento.</p>
+        ) : (
+          <ul className="lista-inscritos">
+            {inscritos.map((pessoa) => (
+              <li key={pessoa.id}>{pessoa.nome}</li>
+            ))}
+          </ul>
+        )}
       </section>
 
       <button

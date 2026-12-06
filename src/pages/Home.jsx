@@ -1,53 +1,42 @@
 import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router";
-import axios from "axios";
-
+import { listarEventos } from "../servicos/eventos";
 import EventoCard from "../components/EventoCard";
 
-
-
 function Home() {
-  const [params, setParams] = useSearchParams();
-  const busca = params.get("q") ?? "";
   const [eventos, setEventos] = useState([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState(false);
-  const eventosFiltrados = eventos.filter((evento) =>
-    evento.titulo.toLowerCase().includes(busca.toLowerCase()),
-  );
+  const [params, setParams] = useSearchParams();
+  const busca = params.get("q") ?? "";
 
-  async function carregarEventos() {
+  useEffect(() => {
+    async function carregarEventos() {
       try {
-        const resposta = await axios.get("http://localhost:3001/eventos");
-        setEventos(resposta.data);
-      } catch (excecao) {
-         console.error(excecao);
+        setEventos(await listarEventos());
+      } catch {
         setErro(true);
       } finally {
         setCarregando(false);
       }
     }
 
-  useEffect(() => {
-     carregarEventos();
+    carregarEventos();
   }, []);
 
-  if (carregando) {
-    return <p className="aviso">Carregando eventos...</p>;
-  }
+  const eventosFiltrados = eventos.filter((e) =>
+    e.titulo.toLowerCase().includes(busca.toLowerCase())
+  );
+
+  if (carregando) return <p className="aviso">Carregando eventos...</p>;
 
   if (erro) {
     return (
       <p className="aviso">
-        Não foi possível carregar os eventos. Verifique se a API está no ar.
+        Não foi possível carregar os eventos.{" "}
         <button
-          type="button"
           className="btn-tentar-novamente"
-          onClick={() => {
-            setErro(false);
-            setCarregando(true);
-            carregarEventos();
-          }}
+          onClick={() => window.location.reload()}
         >
           Tentar novamente
         </button>
@@ -57,30 +46,25 @@ function Home() {
 
   return (
     <>
-    
-      <section className="busca">
+      <div className="busca">
         <input
           type="text"
           placeholder="Buscar evento pelo título..."
           value={busca}
-          onChange={(e) => setParams({q: e.target.value})}
+          onChange={(e) =>
+            setParams(e.target.value ? { q: e.target.value } : {})
+          }
         />
-        {busca !== "" && (
-          <button className="btn-limpar" onClick={() => setParams({})}>
-            Limpar busca
-          </button>
-        )}
-      </section>
+        <button className="btn-limpar" onClick={() => setParams({})}>
+          Limpar
+        </button>
+      </div>
 
-      {busca !== "" && (
-        <p className="contador">
-          {eventosFiltrados.length} evento(s) encontrado(s)
-        </p>
-      )}
+      <p className="contador">
+        {eventosFiltrados.length} de {eventos.length} eventos
+      </p>
 
-      {eventosFiltrados.length === 0 ? (
-        <p className="lista-vazia">Nenhum evento encontrado para "{busca}".</p>
-      ) : (
+      {eventosFiltrados.length > 0 ? (
         <main className="lista-eventos">
           {eventosFiltrados.map((evento) => (
             <EventoCard
@@ -91,12 +75,14 @@ function Home() {
               data={evento.data}
               local={evento.local}
               vagas={evento.vagas}
-              palestrante={evento.palestrante}
             />
           ))}
         </main>
+      ) : (
+        <p className="lista-vazia">
+          Nenhum evento encontrado para "{busca}".
+        </p>
       )}
-      
     </>
   );
 }
