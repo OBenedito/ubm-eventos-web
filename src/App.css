@@ -535,3 +535,12 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+/* ================= DESAFIO (Aula 12): cancelar inscrição ================= */
+.minhas-inscricoes li small {
+  margin-left: auto;
+}
+
+.minhas-inscricoes li .botao-link-perigo {
+  white-space: nowrap;
+}
