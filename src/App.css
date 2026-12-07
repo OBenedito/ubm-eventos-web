@@ -303,3 +303,40 @@
   flex-direction: column;
   gap: 6px;
 }
+
+/* ================= NOVO (Aula 12, Etapa 1): a área da sessão ================= */
+.sessao {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sessao-usuario {
+  color: #cadcfc;
+  font-weight: 600;
+}
+
+.sessao-usuario small {
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #cadcfc;
+  color: #1e2761;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+}
+
+.sessao-sair {
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #1e2761;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.sessao-sair:hover {
+  background: #f1f5f9;
+}
