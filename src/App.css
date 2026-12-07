@@ -417,3 +417,121 @@
   margin: 0;
   color: #334155;
 }
+
+/* ================= NOVO (Aula 12, Etapa 4): os painéis ================= */
+.painel > * {
+  max-width: 960px;
+}
+
+.painel h2 {
+  margin: 0;
+  color: #1e2761;
+}
+
+.painel-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.painel-topo .botao {
+  text-decoration: none;
+}
+
+.painel-resumo {
+  margin: 6px 0 20px;
+  color: #64748b;
+}
+
+/* --- Minhas inscrições: um cartão por inscrição --- */
+.minhas-inscricoes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.minhas-inscricoes li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: #fff;
+  padding: 14px 18px;
+  border-radius: 10px;
+  border-left: 4px solid #1e2761;
+  box-shadow: 0 1px 4px rgba(30, 39, 97, 0.1);
+}
+
+.minhas-inscricoes li div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.minhas-inscricoes a {
+  color: #1e2761;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.minhas-inscricoes span {
+  color: #475569;
+}
+
+.minhas-inscricoes small {
+  color: #64748b;
+}
+
+/* --- Painel do administrador: a tabela de eventos --- */
+.tabela-admin {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(30, 39, 97, 0.1);
+}
+
+.tabela-admin th {
+  background: #1e2761;
+  color: #fff;
+  text-align: left;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+}
+
+.tabela-admin td {
+  padding: 10px 14px;
+  border-top: 1px solid #e2e8f0;
+  color: #334155;
+}
+
+.tabela-acoes {
+  display: flex;
+  gap: 14px;
+}
+
+.tabela-acoes a {
+  color: #1e2761;
+  font-weight: 600;
+}
+
+/* Excluir: um botão com cara de link vermelho */
+.botao-link-perigo {
+  border: none;
+  background: none;
+  padding: 0;
+  color: #b91c1c;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: inherit;
+}
+
+.botao-link-perigo:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

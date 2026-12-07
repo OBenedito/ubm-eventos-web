@@ -1,5 +1,4 @@
 // src/servicos/conta.js — as conversas do portal com a API sobre a CONTA
-// do usuário: login, cadastro e "quem sou eu" (NOVO, Aula 12)
 import { api } from "./api";
 
 // POST /auth/login -> { token, usuario }; 401 se e-mail ou senha não conferem
@@ -14,8 +13,15 @@ export async function registrar(dados) {
   return resposta.data;
 }
 
-// GET /me -> o usuário do token (o interceptor anexa o cabeçalho sozinho)
+// GET /me -> o usuário do token
 export async function buscarUsuarioLogado() {
   const resposta = await api.get("/me");
+  return resposta.data;
+}
+
+// NOVO (Etapa 4): GET /me/inscricoes
+// -> [{ id, criadaEm, evento: { id, titulo, data, local } }]
+export async function listarMinhasInscricoes() {
+  const resposta = await api.get("/me/inscricoes");
   return resposta.data;
 }
