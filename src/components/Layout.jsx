@@ -23,7 +23,11 @@ function Layout() {
       <Header />
       <nav className="app-nav">
         <NavLink to="/" end>Eventos</NavLink>
-        <NavLink to="/eventos/novo">Novo evento</NavLink>
+        {/* ALTERADO (Aula 12, Etapa 3): só o ADMIN vê o que só ele pode fazer.
+            usuario?.perfil: o ?. evita o erro quando usuario é null (visitante) */}
+        {usuario?.perfil === "ADMIN" && (
+          <NavLink to="/eventos/novo">Novo evento</NavLink>
+        )}
         <NavLink to="/sobre">Sobre</NavLink>
 
         {/* a área da sessão, à direita do menu. Enquanto a sessão é conferida,
@@ -41,7 +45,6 @@ function Layout() {
               </>
             ) : (
               <>
-                {/* NOVO (Aula 12, Etapa 2): o visitante vê as portas de entrada */}
                 <NavLink to="/login">Entrar</NavLink>
                 <NavLink to="/cadastro">Criar conta</NavLink>
               </>

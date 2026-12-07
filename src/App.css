@@ -392,3 +392,28 @@
   color: #1e2761;
   font-weight: 600;
 }
+
+/* ================= NOVO (Aula 12, Etapa 3): telas conforme o perfil ================= */
+.acesso-negado h2 {
+  margin: 0 0 8px;
+  color: #b91c1c;
+}
+
+.convite-login {
+  margin: 0;
+  padding: 12px;
+  background: #eef2ff;
+  border-left: 4px solid #1e2761;
+  color: #1e2761;
+  border-radius: 4px;
+}
+
+.convite-login a {
+  color: #1e2761;
+  font-weight: 700;
+}
+
+.inscricao-quem {
+  margin: 0;
+  color: #334155;
+}
